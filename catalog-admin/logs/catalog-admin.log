@@ -1,0 +1,383 @@
+2026-02-28 19:14:44.571 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.AppConfig - Configuration loaded successfully
+2026-02-28 19:14:44.576 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Initializing service module...
+2026-02-28 19:14:44.649 [vert.x-eventloop-thread-1] INFO  c.c.admin.config.DatabaseConfig - MySQL connection pool created [host=localhost, port=3306, db=catalog_admin, poolSize=20]
+2026-02-28 19:14:44.712 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.JwtConfig - JWT authentication configured [algorithm=HS256, issuer=catalog-admin, expiresIn=60min]
+2026-02-28 19:14:44.729 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Service module initialized successfully
+2026-02-28 19:14:44.756 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.CatalogRouter - Catalog routes mounted
+2026-02-28 19:14:44.758 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.ProductRouter - Product routes mounted
+2026-02-28 19:14:44.760 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.SkuRouter - SKU routes mounted
+2026-02-28 19:14:44.764 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.InventoryRouter - Inventory routes mounted
+2026-02-28 19:14:44.766 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.TagRouter - Tag routes mounted
+2026-02-28 19:14:44.767 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.BulkUploadRouter - Bulk upload routes mounted
+2026-02-28 19:14:44.768 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.AuditRouter - Audit routes mounted
+2026-02-28 19:14:44.769 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.RouterConfig - Router configured successfully
+2026-02-28 19:14:44.864 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - Listening on 0.0.0.0:8080
+2026-02-28 19:14:44.865 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - HTTP server started on port 8080
+2026-02-28 19:14:44.866 [vert.x-eventloop-thread-0] INFO  i.v.c.i.l.c.VertxIsolatedDeployer - Succeeded in deploying verticle
+2026-02-28 19:16:07.044 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:16:21.601 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:16:21.689 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=CATEGORY entityId=1 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:16:21.763 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=BRAND entityId=1 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:16:41.915 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:16:42.025 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=SUBCATEGORY entityId=1 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:16:42.040 [vert.x-eventloop-thread-1] ERROR c.catalog.admin.routes.RouterConfig - Unhandled failure on path: /api/v1/catalog/departments
+java.lang.NoSuchMethodError: 'com.fasterxml.jackson.core.JsonParser$NumberTypeFP com.fasterxml.jackson.core.JsonParser.getNumberTypeFP()'
+	at com.fasterxml.jackson.databind.deser.std.UntypedObjectDeserializerNR._deserializeFP(UntypedObjectDeserializerNR.java:358)
+	at com.fasterxml.jackson.databind.deser.std.UntypedObjectDeserializerNR._deserializeNR(UntypedObjectDeserializerNR.java:249)
+	at com.fasterxml.jackson.databind.deser.std.UntypedObjectDeserializerNR.deserialize(UntypedObjectDeserializerNR.java:70)
+	at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:342)
+	at com.fasterxml.jackson.databind.ObjectMapper._readValue(ObjectMapper.java:4881)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3035)
+	at io.vertx.core.json.jackson.DatabindCodec.fromParser(DatabindCodec.java:125)
+	at io.vertx.core.json.jackson.DatabindCodec.fromBuffer(DatabindCodec.java:98)
+	at io.vertx.core.json.Json.decodeValue(Json.java:119)
+	at io.vertx.core.json.Json.decodeValue(Json.java:107)
+	at io.vertx.ext.web.impl.RequestBodyImpl.asJsonObject(RequestBodyImpl.java:97)
+	at io.vertx.ext.web.RequestBody.asJsonObject(RequestBody.java:73)
+	at com.catalog.admin.controllers.BaseController.requireBody(BaseController.java:84)
+	at com.catalog.admin.controllers.DepartmentController.create(DepartmentController.java:19)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:140)
+	at io.vertx.ext.web.impl.RoutingContextWrapper.next(RoutingContextWrapper.java:200)
+	at com.catalog.admin.security.RoleAuthHandler.handle(RoleAuthHandler.java:49)
+	at com.catalog.admin.security.RoleAuthHandler.handle(RoleAuthHandler.java:15)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextWrapper.next(RoutingContextWrapper.java:200)
+	at com.catalog.admin.security.JwtAuthHandler.lambda$handle$0(JwtAuthHandler.java:40)
+	at io.vertx.core.impl.future.SucceededFuture.onSuccess(SucceededFuture.java:64)
+	at com.catalog.admin.security.JwtAuthHandler.handle(JwtAuthHandler.java:34)
+	at com.catalog.admin.security.JwtAuthHandler.handle(JwtAuthHandler.java:12)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextWrapper.next(RoutingContextWrapper.java:200)
+	at io.vertx.ext.web.impl.RouterImpl.handleContext(RouterImpl.java:251)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:145)
+	at com.catalog.admin.routes.RouterConfig.lambda$configureGlobalHandlers$0(RouterConfig.java:95)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:145)
+	at io.vertx.ext.web.handler.impl.CorsHandlerImpl.handle(CorsHandlerImpl.java:205)
+	at io.vertx.ext.web.handler.impl.CorsHandlerImpl.handle(CorsHandlerImpl.java:42)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:145)
+	at io.vertx.ext.web.handler.impl.BodyHandlerImpl$BHandler.doEnd(BodyHandlerImpl.java:362)
+	at io.vertx.ext.web.handler.impl.BodyHandlerImpl$BHandler.end(BodyHandlerImpl.java:339)
+	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+	at io.vertx.core.http.impl.HttpEventHandler.handleEnd(HttpEventHandler.java:76)
+	at io.vertx.core.http.impl.Http1xServerRequest.onEnd(Http1xServerRequest.java:640)
+	at io.vertx.core.http.impl.Http1xServerRequest.lambda$pendingHandler$0(Http1xServerRequest.java:375)
+	at io.vertx.core.streams.impl.InboundBuffer.handleEvent(InboundBuffer.java:279)
+	at io.vertx.core.streams.impl.InboundBuffer.write(InboundBuffer.java:157)
+	at io.vertx.core.http.impl.Http1xServerRequest.handleEnd(Http1xServerRequest.java:617)
+	at io.vertx.core.impl.ContextImpl.execute(ContextImpl.java:327)
+	at io.vertx.core.impl.DuplicatedContext.execute(DuplicatedContext.java:158)
+	at io.vertx.core.http.impl.Http1xServerConnection.onEnd(Http1xServerConnection.java:215)
+	at io.vertx.core.http.impl.Http1xServerConnection.onContent(Http1xServerConnection.java:206)
+	at io.vertx.core.http.impl.Http1xServerConnection.handleOther(Http1xServerConnection.java:189)
+	at io.vertx.core.http.impl.Http1xServerConnection.handleMessage(Http1xServerConnection.java:176)
+	at io.vertx.core.net.impl.ConnectionBase.read(ConnectionBase.java:159)
+	at io.vertx.core.net.impl.VertxHandler.channelRead(VertxHandler.java:153)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelRead(ChannelInboundHandlerAdapter.java:93)
+	at io.netty.handler.codec.http.websocketx.extensions.WebSocketServerExtensionHandler.channelRead(WebSocketServerExtensionHandler.java:87)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:289)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at io.netty.handler.codec.MessageToMessageCodec.channelRead(MessageToMessageCodec.java:120)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.vertx.core.http.impl.Http1xOrH2CHandler.end(Http1xOrH2CHandler.java:61)
+	at io.vertx.core.http.impl.Http1xOrH2CHandler.channelRead(Http1xOrH2CHandler.java:38)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:289)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1357)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:868)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-02-28 19:17:28.227 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:17:58.307 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:17:58.323 [vert.x-eventloop-thread-1] ERROR c.catalog.admin.routes.RouterConfig - Unhandled failure on path: /api/v1/catalog/departments/
+java.lang.NoSuchMethodError: 'com.fasterxml.jackson.core.JsonParser$NumberTypeFP com.fasterxml.jackson.core.JsonParser.getNumberTypeFP()'
+	at com.fasterxml.jackson.databind.deser.std.UntypedObjectDeserializerNR._deserializeFP(UntypedObjectDeserializerNR.java:358)
+	at com.fasterxml.jackson.databind.deser.std.UntypedObjectDeserializerNR._deserializeNR(UntypedObjectDeserializerNR.java:249)
+	at com.fasterxml.jackson.databind.deser.std.UntypedObjectDeserializerNR.deserialize(UntypedObjectDeserializerNR.java:70)
+	at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:342)
+	at com.fasterxml.jackson.databind.ObjectMapper._readValue(ObjectMapper.java:4881)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3035)
+	at io.vertx.core.json.jackson.DatabindCodec.fromParser(DatabindCodec.java:125)
+	at io.vertx.core.json.jackson.DatabindCodec.fromBuffer(DatabindCodec.java:98)
+	at io.vertx.core.json.Json.decodeValue(Json.java:119)
+	at io.vertx.core.json.Json.decodeValue(Json.java:107)
+	at io.vertx.ext.web.impl.RequestBodyImpl.asJsonObject(RequestBodyImpl.java:97)
+	at io.vertx.ext.web.RequestBody.asJsonObject(RequestBody.java:73)
+	at com.catalog.admin.controllers.BaseController.requireBody(BaseController.java:84)
+	at com.catalog.admin.controllers.DepartmentController.create(DepartmentController.java:19)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:140)
+	at io.vertx.ext.web.impl.RoutingContextWrapper.next(RoutingContextWrapper.java:200)
+	at com.catalog.admin.security.RoleAuthHandler.handle(RoleAuthHandler.java:49)
+	at com.catalog.admin.security.RoleAuthHandler.handle(RoleAuthHandler.java:15)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextWrapper.next(RoutingContextWrapper.java:200)
+	at com.catalog.admin.security.JwtAuthHandler.lambda$handle$0(JwtAuthHandler.java:40)
+	at io.vertx.core.impl.future.SucceededFuture.onSuccess(SucceededFuture.java:64)
+	at com.catalog.admin.security.JwtAuthHandler.handle(JwtAuthHandler.java:34)
+	at com.catalog.admin.security.JwtAuthHandler.handle(JwtAuthHandler.java:12)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextWrapper.next(RoutingContextWrapper.java:200)
+	at io.vertx.ext.web.impl.RouterImpl.handleContext(RouterImpl.java:251)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:145)
+	at com.catalog.admin.routes.RouterConfig.lambda$configureGlobalHandlers$0(RouterConfig.java:95)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:145)
+	at io.vertx.ext.web.handler.impl.CorsHandlerImpl.handle(CorsHandlerImpl.java:205)
+	at io.vertx.ext.web.handler.impl.CorsHandlerImpl.handle(CorsHandlerImpl.java:42)
+	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1281)
+	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
+	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:145)
+	at io.vertx.ext.web.handler.impl.BodyHandlerImpl$BHandler.doEnd(BodyHandlerImpl.java:362)
+	at io.vertx.ext.web.handler.impl.BodyHandlerImpl$BHandler.end(BodyHandlerImpl.java:339)
+	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+	at io.vertx.core.http.impl.HttpEventHandler.handleEnd(HttpEventHandler.java:76)
+	at io.vertx.core.http.impl.Http1xServerRequest.onEnd(Http1xServerRequest.java:640)
+	at io.vertx.core.http.impl.Http1xServerRequest.lambda$pendingHandler$0(Http1xServerRequest.java:375)
+	at io.vertx.core.streams.impl.InboundBuffer.handleEvent(InboundBuffer.java:279)
+	at io.vertx.core.streams.impl.InboundBuffer.write(InboundBuffer.java:157)
+	at io.vertx.core.http.impl.Http1xServerRequest.handleEnd(Http1xServerRequest.java:617)
+	at io.vertx.core.impl.ContextImpl.execute(ContextImpl.java:327)
+	at io.vertx.core.impl.DuplicatedContext.execute(DuplicatedContext.java:158)
+	at io.vertx.core.http.impl.Http1xServerConnection.onEnd(Http1xServerConnection.java:215)
+	at io.vertx.core.http.impl.Http1xServerConnection.onContent(Http1xServerConnection.java:206)
+	at io.vertx.core.http.impl.Http1xServerConnection.handleOther(Http1xServerConnection.java:189)
+	at io.vertx.core.http.impl.Http1xServerConnection.handleMessage(Http1xServerConnection.java:176)
+	at io.vertx.core.net.impl.ConnectionBase.read(ConnectionBase.java:159)
+	at io.vertx.core.net.impl.VertxHandler.channelRead(VertxHandler.java:153)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelRead(ChannelInboundHandlerAdapter.java:93)
+	at io.netty.handler.codec.http.websocketx.extensions.WebSocketServerExtensionHandler.channelRead(WebSocketServerExtensionHandler.java:87)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:289)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at io.netty.handler.codec.MessageToMessageCodec.channelRead(MessageToMessageCodec.java:120)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:318)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.vertx.core.http.impl.Http1xOrH2CHandler.end(Http1xOrH2CHandler.java:61)
+	at io.vertx.core.http.impl.Http1xOrH2CHandler.channelRead(Http1xOrH2CHandler.java:38)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:289)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1357)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:868)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-02-28 19:20:06.277 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.AppConfig - Configuration loaded successfully
+2026-02-28 19:20:06.279 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Initializing service module...
+2026-02-28 19:20:06.331 [vert.x-eventloop-thread-1] INFO  c.c.admin.config.DatabaseConfig - MySQL connection pool created [host=localhost, port=3306, db=catalog_admin, poolSize=20]
+2026-02-28 19:20:06.365 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.JwtConfig - JWT authentication configured [algorithm=HS256, issuer=catalog-admin, expiresIn=60min]
+2026-02-28 19:20:06.388 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Service module initialized successfully
+2026-02-28 19:20:06.406 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.CatalogRouter - Catalog routes mounted
+2026-02-28 19:20:06.408 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.ProductRouter - Product routes mounted
+2026-02-28 19:20:06.410 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.SkuRouter - SKU routes mounted
+2026-02-28 19:20:06.411 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.InventoryRouter - Inventory routes mounted
+2026-02-28 19:20:06.413 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.TagRouter - Tag routes mounted
+2026-02-28 19:20:06.414 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.BulkUploadRouter - Bulk upload routes mounted
+2026-02-28 19:20:06.415 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.AuditRouter - Audit routes mounted
+2026-02-28 19:20:06.415 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.RouterConfig - Router configured successfully
+2026-02-28 19:20:06.492 [vert.x-eventloop-thread-1] ERROR c.c.admin.verticles.InitVerticle - Failed to start InitVerticle
+java.net.BindException: Address already in use
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:567)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:337)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:294)
+	at io.netty.channel.socket.nio.NioServerSocketChannel.doBind(NioServerSocketChannel.java:141)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.bind(AbstractChannel.java:561)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.bind(DefaultChannelPipeline.java:1281)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeBind(AbstractChannelHandlerContext.java:600)
+	at io.netty.channel.AbstractChannelHandlerContext.bind(AbstractChannelHandlerContext.java:579)
+	at io.netty.channel.DefaultChannelPipeline.bind(DefaultChannelPipeline.java:922)
+	at io.netty.channel.AbstractChannel.bind(AbstractChannel.java:259)
+	at io.netty.bootstrap.AbstractBootstrap$2.run(AbstractBootstrap.java:380)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasksFrom(SingleThreadEventExecutor.java:428)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:377)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:557)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-02-28 19:20:06.509 [vert.x-eventloop-thread-0] ERROR i.v.c.i.l.c.VertxIsolatedDeployer - Failed in deploying verticle
+java.net.BindException: Address already in use
+	at java.base/sun.nio.ch.Net.bind0(Native Method)
+	at java.base/sun.nio.ch.Net.bind(Net.java:567)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.netBind(ServerSocketChannelImpl.java:337)
+	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSocketChannelImpl.java:294)
+	at io.netty.channel.socket.nio.NioServerSocketChannel.doBind(NioServerSocketChannel.java:141)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.bind(AbstractChannel.java:561)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.bind(DefaultChannelPipeline.java:1281)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeBind(AbstractChannelHandlerContext.java:600)
+	at io.netty.channel.AbstractChannelHandlerContext.bind(AbstractChannelHandlerContext.java:579)
+	at io.netty.channel.DefaultChannelPipeline.bind(DefaultChannelPipeline.java:922)
+	at io.netty.channel.AbstractChannel.bind(AbstractChannel.java:259)
+	at io.netty.bootstrap.AbstractBootstrap$2.run(AbstractBootstrap.java:380)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasksFrom(SingleThreadEventExecutor.java:428)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:377)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:557)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-02-28 19:21:58.638 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.AppConfig - Configuration loaded successfully
+2026-02-28 19:21:58.643 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Initializing service module...
+2026-02-28 19:21:58.690 [vert.x-eventloop-thread-1] INFO  c.c.admin.config.DatabaseConfig - MySQL connection pool created [host=localhost, port=3306, db=catalog_admin, poolSize=20]
+2026-02-28 19:21:58.756 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.JwtConfig - JWT authentication configured [algorithm=HS256, issuer=catalog-admin, expiresIn=60min]
+2026-02-28 19:21:58.778 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Service module initialized successfully
+2026-02-28 19:21:58.798 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.CatalogRouter - Catalog routes mounted
+2026-02-28 19:21:58.803 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.ProductRouter - Product routes mounted
+2026-02-28 19:21:58.808 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.SkuRouter - SKU routes mounted
+2026-02-28 19:21:58.810 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.InventoryRouter - Inventory routes mounted
+2026-02-28 19:21:58.817 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.TagRouter - Tag routes mounted
+2026-02-28 19:21:58.819 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.BulkUploadRouter - Bulk upload routes mounted
+2026-02-28 19:21:58.821 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.AuditRouter - Audit routes mounted
+2026-02-28 19:21:58.822 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.RouterConfig - Router configured successfully
+2026-02-28 19:21:58.946 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - Listening on 0.0.0.0:8080
+2026-02-28 19:21:58.947 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - HTTP server started on port 8080
+2026-02-28 19:21:58.948 [vert.x-eventloop-thread-0] INFO  i.v.c.i.l.c.VertxIsolatedDeployer - Succeeded in deploying verticle
+2026-02-28 19:22:46.683 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:22:47.004 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=DEPARTMENT entityId=1 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:22:47.058 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=PRODUCT entityId=1 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:22:47.140 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=SKU entityId=1 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:22:47.183 [vert.x-eventloop-thread-1] WARN  c.c.admin.services.InventoryService - LOW STOCK ALERT | skuId=1 | quantity=5
+2026-02-28 19:22:47.187 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=INVENTORY entityId=1 action=UPDATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text in argument 1 to function cast_as_json: "Invalid value." at position 0., errorCode=3141, sqlState=22032}
+2026-02-28 19:24:00.995 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.AppConfig - Configuration loaded successfully
+2026-02-28 19:24:00.997 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Initializing service module...
+2026-02-28 19:24:01.035 [vert.x-eventloop-thread-1] INFO  c.c.admin.config.DatabaseConfig - MySQL connection pool created [host=localhost, port=3306, db=catalog_admin, poolSize=20]
+2026-02-28 19:24:01.099 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.JwtConfig - JWT authentication configured [algorithm=HS256, issuer=catalog-admin, expiresIn=60min]
+2026-02-28 19:24:01.128 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Service module initialized successfully
+2026-02-28 19:24:01.152 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.CatalogRouter - Catalog routes mounted
+2026-02-28 19:24:01.155 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.ProductRouter - Product routes mounted
+2026-02-28 19:24:01.157 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.SkuRouter - SKU routes mounted
+2026-02-28 19:24:01.159 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.InventoryRouter - Inventory routes mounted
+2026-02-28 19:24:01.165 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.TagRouter - Tag routes mounted
+2026-02-28 19:24:01.167 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.BulkUploadRouter - Bulk upload routes mounted
+2026-02-28 19:24:01.169 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.AuditRouter - Audit routes mounted
+2026-02-28 19:24:01.170 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.RouterConfig - Router configured successfully
+2026-02-28 19:24:01.270 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - Listening on 0.0.0.0:8080
+2026-02-28 19:24:01.271 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - HTTP server started on port 8080
+2026-02-28 19:24:01.271 [vert.x-eventloop-thread-0] INFO  i.v.c.i.l.c.VertxIsolatedDeployer - Succeeded in deploying verticle
+2026-02-28 19:24:27.591 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:24:27.721 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=CATEGORY entityId=2 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text: "Invalid value." at position 0 in value for column 'audit_logs.new_value'., errorCode=3140, sqlState=22032}
+2026-02-28 19:24:27.800 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=SUBCATEGORY entityId=2 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text: "Invalid value." at position 0 in value for column 'audit_logs.new_value'., errorCode=3140, sqlState=22032}
+2026-02-28 19:24:27.889 [vert.x-eventloop-thread-1] ERROR c.c.admin.services.AuditService - Failed to persist audit entry: userId=1 entity=PRODUCT entityId=2 action=CREATE
+io.vertx.mysqlclient.MySQLException: {errorMessage=Invalid JSON text: "Invalid value." at position 0 in value for column 'audit_logs.new_value'., errorCode=3140, sqlState=22032}
+2026-02-28 19:26:29.660 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.AppConfig - Configuration loaded successfully
+2026-02-28 19:26:29.662 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Initializing service module...
+2026-02-28 19:26:29.713 [vert.x-eventloop-thread-1] INFO  c.c.admin.config.DatabaseConfig - MySQL connection pool created [host=localhost, port=3306, db=catalog_admin, poolSize=20]
+2026-02-28 19:26:29.776 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.config.JwtConfig - JWT authentication configured [algorithm=HS256, issuer=catalog-admin, expiresIn=60min]
+2026-02-28 19:26:29.797 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Service module initialized successfully
+2026-02-28 19:26:29.816 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.CatalogRouter - Catalog routes mounted
+2026-02-28 19:26:29.818 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.ProductRouter - Product routes mounted
+2026-02-28 19:26:29.820 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.SkuRouter - SKU routes mounted
+2026-02-28 19:26:29.822 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.InventoryRouter - Inventory routes mounted
+2026-02-28 19:26:29.824 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.routes.TagRouter - Tag routes mounted
+2026-02-28 19:26:29.825 [vert.x-eventloop-thread-1] INFO  c.c.admin.routes.BulkUploadRouter - Bulk upload routes mounted
+2026-02-28 19:26:29.826 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.AuditRouter - Audit routes mounted
+2026-02-28 19:26:29.827 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.routes.RouterConfig - Router configured successfully
+2026-02-28 19:26:29.905 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - Listening on 0.0.0.0:8080
+2026-02-28 19:26:29.906 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - HTTP server started on port 8080
+2026-02-28 19:26:29.906 [vert.x-eventloop-thread-0] INFO  i.v.c.i.l.c.VertxIsolatedDeployer - Succeeded in deploying verticle
+2026-02-28 19:28:12.608 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:29:19.012 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:29:19.089 [vert.x-eventloop-thread-1] DEBUG c.c.admin.services.AuditService - AUDIT | userId=1 | entity=BRAND | entityId=2 | action=CREATE
+2026-02-28 19:29:35.090 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:29:35.195 [vert.x-eventloop-thread-1] DEBUG c.c.admin.services.AuditService - AUDIT | userId=1 | entity=PRODUCT | entityId=3 | action=CREATE
+2026-02-28 19:29:52.305 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:31:20.358 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:31:20.519 [vert.x-eventloop-thread-1] DEBUG c.c.admin.services.AuditService - AUDIT | userId=1 | entity=SKU | entityId=2 | action=CREATE
+2026-02-28 19:31:20.580 [vert.x-eventloop-thread-1] DEBUG c.c.admin.services.AuditService - AUDIT | userId=1 | entity=TAG | entityId=1 | action=CREATE_GROUP
+2026-02-28 19:31:20.618 [vert.x-eventloop-thread-1] DEBUG c.c.admin.services.AuditService - AUDIT | userId=1 | entity=TAG | entityId=1 | action=CREATE_VALUE
+2026-02-28 19:32:06.795 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 19:32:22.745 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 21:20:58.004 [vert.x-eventloop-thread-1] DEBUG c.c.admin.security.JwtAuthHandler - JWT validation failed: Invalid JWT token: token expired.
+2026-02-28 21:20:58.008 [vert.x-eventloop-thread-1] DEBUG c.c.admin.security.JwtAuthHandler - JWT validation failed: Invalid JWT token: token expired.
+2026-02-28 21:20:58.012 [vert.x-eventloop-thread-1] DEBUG c.c.admin.security.JwtAuthHandler - JWT validation failed: Invalid JWT token: token expired.
+2026-02-28 21:20:58.016 [vert.x-eventloop-thread-1] DEBUG c.c.admin.security.JwtAuthHandler - JWT validation failed: Invalid JWT token: token expired.
+2026-02-28 21:21:14.089 [vert.x-eventloop-thread-1] INFO  c.catalog.admin.services.AuthService - User 'admin' authenticated successfully
+2026-02-28 21:47:46.923 [vert.x-eventloop-thread-1] INFO  c.c.admin.verticles.InitVerticle - Shutting down InitVerticle...
+2026-02-28 21:47:46.937 [vert.x-eventloop-thread-1] INFO  c.c.admin.config.DatabaseConfig - MySQL connection pool closed
+2026-02-28 21:47:46.938 [vert.x-eventloop-thread-1] INFO  com.catalog.admin.di.ServiceModule - Service module shut down
